@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>takiii pilates reformer</title>
+  <meta name="theme-color" content="#F6F3EE">
+  <script>try{var l=localStorage.getItem("pilates_lang");if(l!=="fa")l="en";document.documentElement.lang=l;document.documentElement.dir=l==="fa"?"rtl":"ltr";var st=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(st&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios-standalone");var hasMe=!!localStorage.getItem("pilates_me");document.documentElement.style.setProperty("--top-bar-hex",hasMe?"#F3C3B0":"#F4DCC2");var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",hasMe?"#F3C3B0":"#F4DCC2");}catch(e){}</script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="takiii pilates reformer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Vazirmatn:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="ios-status-tint" aria-hidden="true"></div>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="amb b1"></span>
+    <span class="amb b2"></span>
+    <span class="amb b3"></span>
+    <span class="amb b4"></span>
+  </div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <main class="wrap">
+
+    <section id="view-login" class="view login-view hero-login" hidden>
+      <div class="login-bg" aria-hidden="true">
+        <picture>
+          <source srcset="assets/hero.webp" type="image/webp">
+          <img src="assets/hero.jpg" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="hero-grain"></span>
+        <span class="hero-fade"></span>
+      </div>
+      <div class="login-brand">
+        <span class="login-mark">takiii</span>
+        <span class="login-mark-sub">pilates reformer</span>
+      </div>
+      <div class="lang-switch login-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="fa" lang="fa">فا</button>
+      </div>
+      <div class="login-panel">
+        <div class="login-title">
+          <p class="login-eyebrow"><i aria-hidden="true"></i><span data-i18n="welcome">Welcome back</span></p>
+          <h1 data-i18n="signIn">Sign in</h1>
+          <p class="login-sub" data-i18n="loginSub">Enter your number to continue</p>
+        </div>
+        <form id="login-form" class="form login-form">
+          <label><span data-i18n="phone">Phone number</span><input id="phone" type="tel" inputmode="tel" autocomplete="username" required></label>
+          <label id="pin-wrap" hidden><span data-i18n="pin">PIN</span><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>
+          <p id="login-msg" class="msg"></p>
+          <button class="btn login-btn" type="submit">
+            <span data-i18n="signInBtn">Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-app" class="view" hidden>
+      <header class="top">
+        <div class="who">
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+          <p class="brand" id="greet"></p>
+        </div>
+        <nav class="top-actions">
+          <button class="link" id="btn-rules" data-i18n="rules">Rules</button>
+          <button class="link" id="btn-profile" data-i18n="profile">Profile</button>
+          <button class="link" id="btn-logout" data-i18n="signOut">Sign out</button>
+        </nav>
+      </header>
+
+      <div class="summary">
+        <p class="big" id="remaining"></p>
+        <p class="muted" id="validity"></p>
+      </div>
+
+      <section class="install" id="install-card" hidden>
+        <div class="install-head">
+          <strong data-i18n="installTitle">Install on your phone</strong>
+          <button class="link" id="install-close" data-i18n="close">Close</button>
+        </div>
+        <ol class="install-steps" id="install-steps"></ol>
+        <button class="btn" id="install-btn" data-i18n="installBtn" hidden>Install app</button>
+      </section>
+
+      <div class="push" id="push-box" hidden>
+        <span class="push-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 16H6l1.5-2v-4a4.5 4.5 0 0 1 9 0v4L18 16Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span>
+        <span class="push-text" id="push-text"></span>
+        <button class="push-btn" id="btn-push">Enable</button>
+      </div>
+
+      <nav class="days" id="days" aria-label="Days"></nav>
+      <ul class="slots" id="slots"></ul>
+    </section>
+
+    <section id="view-profile" class="view" hidden>
+      <header class="top">
+        <p class="brand" data-i18n="profile">Profile</p>
+        <nav class="top-actions"><button class="link" id="btn-profile-back" data-i18n="back">Back</button></nav>
+      </header>
+      <div class="profile-head">
+        <h1 id="p-name"></h1>
+        <p class="muted" id="p-phone"></p>
+      </div>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7E8F7F"/>
+              <stop offset="0.55" stop-color="#A9A583"/>
+              <stop offset="1" stop-color="#E39A76"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="86" class="ring-track"></circle>
+          <circle cx="100" cy="100" r="86" class="ring-fill" id="p-ring"></circle>
+        </svg>
+        <div class="ring-center">
+          <strong id="p-left"></strong>
+          <small data-i18n="sessionsLeft">sessions left</small>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div><small data-i18n="totalPkg">Total package</small><strong id="p-total"></strong></div>
+        <div><small data-i18n="booked">Booked</small><strong id="p-used"></strong></div>
+      </div>
+
+      <div class="validity">
+        <div class="validity-head"><small data-i18n="validity">Validity</small><small id="p-days"></small></div>
+        <div class="bar"><span id="p-bar"></span></div>
+        <p class="muted" id="p-validity"></p>
+      </div>
+
+      <p class="note" id="p-burn"></p>
+
+      <h3 data-i18n="upcoming">Upcoming classes</h3>
+      <ul class="timeline" id="p-bookings"></ul>
+
+      <h3 data-i18n="settings">Settings</h3>
+      <div class="setting">
+        <div><span data-i18n="language">Language</span></div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="fa" lang="fa">فارسی</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div>
+          <span data-i18n="loginPin">Login PIN</span>
+          <small id="p-pin-status"></small>
+        </div>
+        <button class="link" id="btn-pin-settings" data-i18n="change">Change</button>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="rules-dialog" class="rules-dialog">
+    <button class="rules-x" id="rules-x" type="button" aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="rules-hero">
+      <p class="rules-eyebrow">takiii pilates reformer</p>
+      <h2 data-i18n="rulesTitle">A few little notes</h2>
+      <p class="rules-lead" data-i18n="rulesLead">Read these once before booking.</p>
+    </div>
+    <ol class="rules-list">
+      <li><b data-i18n="rule1n">1</b><span data-i18n="rule1">Classes open 10 days ahead; book right here whenever there's room. Each class holds 2 people.</span></li>
+      <li><b data-i18n="rule2n">2</b><span data-i18n="rule2">Each booking uses one session from your package; cancel in time and the same session comes back.</span></li>
+      <li><b data-i18n="rule3n">3</b><span data-i18n="rule3">We'll remind you 3 hours before class. You can cancel until 10 minutes after that (2 hours 50 minutes before the start).</span></li>
+      <li><b data-i18n="rule4n">4</b><span data-i18n="rule4">After that window cancelling isn't possible, and that session is used.</span></li>
+      <li><b data-i18n="rule5n">5</b><span data-i18n="rule5">Your sessions are valid from your first class for one month; after that, the remaining sessions expire.</span></li>
+      <li><b data-i18n="rule6n">6</b><span data-i18n="rule6">If a class is cancelled, your booking is cancelled automatically, your session comes back, and we'll let you know.</span></li>
+    </ol>
+    <div class="dialog-foot"><button class="btn" id="rules-close" type="button" data-i18n="ok">Got it</button></div>
+  </dialog>
+
+  <dialog id="push-dialog" class="push-dialog">
+    <div class="push-prompt">
+      <span class="push-bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 16H6l1.5-2v-4a4.5 4.5 0 0 1 9 0v4L18 16Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span>
+      <h2 data-i18n="pushTitle">Class reminders</h2>
+      <p data-i18n="pushBody">We'll let you know 3 hours before class starts so you can cancel in time.</p>
+      <button class="btn" id="push-enable" type="button" data-i18n="pushEnable">Turn on notifications</button>
+      <button class="link" id="push-later" type="button" data-i18n="pushLater">Not now</button>
+    </div>
+  </dialog>
+
+  <dialog id="sheet"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="cancelled" class="booked cancelled" role="status" aria-live="polite" hidden>
+    <span class="booked-glow" aria-hidden="true"></span>
+    <div class="booked-card">
+      <span class="booked-ring" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <circle class="br-track" cx="22" cy="22" r="20"/>
+          <path class="cr-return" d="M29.6 22a7.6 7.6 0 1 1-2.2-5.4"/>
+          <path class="cr-arrow" d="M29.6 14.6v6.6h-6.6"/>
+        </svg>
+      </span>
+      <span class="booked-body">
+        <strong class="booked-title" data-i18n="cancelledTitle">Class cancelled</strong>
+        <small class="booked-sub" id="cancelled-sub"></small>
+        <small class="booked-note" data-i18n="sessionReturned">Your session is back</small>
+      </span>
+      <span class="booked-sweep" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div id="booked" class="booked" role="status" aria-live="polite" hidden>
+    <span class="booked-glow" aria-hidden="true"></span>
+    <div class="booked-card">
+      <span class="booked-ring" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><circle class="br-track" cx="22" cy="22" r="20"/><path class="br-check" d="M13.5 22.5l6 6L31 16"/></svg>
+      </span>
+      <span class="booked-body">
+        <strong class="booked-title" data-i18n="bookedTitle">Class booked</strong>
+        <small class="booked-sub" id="booked-sub"></small>
+      </span>
+      <span class="booked-sweep" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div id="bloom" class="bloom" aria-hidden="true"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/lib.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/student.js"></script>
+</body>
+</html>
